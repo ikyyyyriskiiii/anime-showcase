@@ -21,16 +21,18 @@ while IFS= read -r -d '' src; do
   convert "$src" \
     -auto-orient \
     -colorspace sRGB \
-    -sigmoidal-contrast 1,50% \
-    -modulate 100,104,100 \
+    -level 1%,99% \
+    -sigmoidal-contrast 2.5,45% \
+    -modulate 100,110,100 \
+    -color-matrix "1.03 0 0  0 1.0 0  0 0 0.96" \
     -resize '2048x2048>' \
-    -unsharp 0x0.75+0.5+0.008 \
+    -unsharp 0x0.8+0.7+0.008 \
     -type TrueColor \
     -colorspace sRGB \
     -strip \
     -interlace Plane \
     -sampling-factor 4:2:0 \
-    -quality 88 \
+    -quality 92 \
     "jpg:$tmp"
 
   mv -f "$tmp" "$dest"
