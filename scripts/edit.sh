@@ -21,9 +21,8 @@ while IFS= read -r -d '' src; do
   convert "$src" \
     -auto-orient \
     -colorspace sRGB \
-    -contrast-stretch 0.5%x0.5% \
-    -sigmoidal-contrast 2,50% \
-    -modulate 100,106,100 \
+    -sigmoidal-contrast 1,50% \
+    -modulate 100,104,100 \
     -resize '2048x2048>' \
     -unsharp 0x0.75+0.5+0.008 \
     -type TrueColor \
