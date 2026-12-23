@@ -99,7 +99,7 @@ for name in "landscape.JPG" "portrait space.JPG" "small.JPG"; do
     test "$longest" -le 2048
 
   quality="$(identify -format '%Q' "$file" 2>/dev/null)"
-  check "$name JPEG quality is 88 (got ${quality:-?})" test "$quality" = "88"
+  check "$name JPEG quality is 92 (got ${quality:-?})" test "$quality" = "92"
 
   colorspace="$(identify -format '%[colorspace]' "$file" 2>/dev/null)"
   check "$name colorspace is sRGB (got ${colorspace:-?})" test "$colorspace" = "sRGB"
